@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Interactive Frontend Mini Tasks</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+        }
+
+        .container {
+            width: 70%;
+            margin: 20px auto;
+            background-color: #ffffff;
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        h1, h2 {
+            color: #2c3e50;
+        }
+
+        button {
+            padding: 8px 15px;
+            background-color: #2c3e50;
+            color: white;
+            border: none;
+            cursor: pointer;
+            margin-top: 5px;
+        }
+
+        button:hover {
+            background-color: #1a252f;
+        }
+
+        input, select {
+            padding: 6px;
+            width: 100%;
+            margin: 5px 0 10px;
+        }
+
+        hr {
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Interactive Frontend Mini Tasks 😊</h1>
+
+    <!-- Task 1 -->
+    <h2>Task 1: Button Click – Change Text</h2>
+    <p id="text">Hello Students</p>
+    <button onclick="changeText()">Click Me</button>
+
+    <hr>
+
+    <!-- Task 2 -->
+    <h2>Task 2: Greeting Using Input</h2>
+    <input type="text" id="name" placeholder="Enter your name">
+    <button onclick="showName()">Submit</button>
+    <p id="output"></p>
+
+    <hr>
+
+    <!-- Task 3 -->
+    <h2>Task 3: Change Background Color</h2>
+    <button onclick="changeColor()">Change Background</button>
+
+    <hr>
+
+    <!-- Task 4 -->
+    <h2>Task 4: Show / Hide Content</h2>
+    <p id="box">This text can be hidden or shown</p>
+    <button onclick="hideText()">Hide</button>
+    <button onclick="showText()">Show</button>
+
+    <hr>
+
+    <!-- Task 5 -->
+    <h2>Task 5: Simple Form Validation</h2>
+    <form onsubmit="return validateForm()">
+        <input type="text" id="username" placeholder="Enter name">
+        <button type="submit">Submit</button>
+    </form>
+
+    <hr>
+
+    <!-- Task 6 -->
+    <h2>Task 6: Dynamic Element Creation</h2>
+    <button onclick="addItem()">Add Item</button>
+
+    <hr>
+
+    <!-- Task 7 -->
+    <h2>Task 7: Course Selection Event</h2>
+    <select onchange="showCourse(this.value)">
+        <option>Select Course</option>
+        <option>Web Development</option>
+        <option>Python</option>
+        <option>Data Science</option>
+    </select>
+
+    <img id="myImage" src="initial-image.jpg" alt="Initial Image">
+<button onclick="changeTheImage()">Change Image</button>
+
+</div>
+0
+<script>
+    function changeTheImage() {
+  let img = document.getElementById("myImage");
+  img.src = "new-image.jpg"; 
+}
+
+    function changeText() {
+        document.getElementById("text").innerHTML =
+        "Text changed successfully 😊";
+    }
+
+    function showName() {
+        let user = document.getElementById("name").value;
+        document.getElementById("output").innerHTML =
+        "Welcome " + user + " 😊";
+    }
+
+    function changeColor() {
+        document.body.style.backgroundColor = "lightblue";
+    }
+
+    function hideText() {
+        document.getElementById("box").style.display = "none";
+    }
+
+    function showText() {
+        document.getElementById("box").style.display = "block";
+    }
+
+    function validateForm() {
+        let name = document.getElementById("username").value;
+
+        if (name == "") {
+            alert("Name is required");
+            return false;
+        }
+        alert("Form submitted successfully 😊");
+        return true;
+    }
+
+    function addItem() {
+        let p = document.createElement("p");
+        p.textContent = "New item added dynamically 😊";
+        document.querySelector(".container").appendChild(p);
+    }
+
+    function showCourse(course) {
+        if (course !== "Select Course") {
+            alert("You selected: " + course);
+        }
+    }
+</script>
+
+</body>
+</html>
